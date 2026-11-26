@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factories Act, 1948 – Live Quiz</title>
+<style>
+:root{--bg:#f6f4ee;--surface:#fff;--ink:#1c2430;--muted:#5d6672;--line:#d9d5c8;--accent:#f2b705;--accent-ink:#1c2430;--good:#1f7a45;--goodbg:#e2f3e8;--bad:#b3261e;--badbg:#fbe4e2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a22;--surface:#1e2631;--ink:#f1eee4;--muted:#a3abb6;--line:#38424f;--accent:#f2b705;--accent-ink:#1c2430;--good:#6fd39a;--goodbg:#173626;--bad:#ff8b82;--badbg:#411d1b}}
+:root[data-theme="dark"]{--bg:#141a22;--surface:#1e2631;--ink:#f1eee4;--muted:#a3abb6;--line:#38424f;--accent:#f2b705;--accent-ink:#1c2430;--good:#6fd39a;--goodbg:#173626;--bad:#ff8b82;--badbg:#411d1b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,var(--ink) 14px 28px);border-radius:3px;margin-bottom:22px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:14px 26px;font-weight:700;font-size:1.1rem}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.q{font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:10px;margin-bottom:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:14px 16px;font-size:1.1rem}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.95rem}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.right b{border-color:var(--good);color:var(--good)}
+.opt.wrong b{border-color:var(--bad);color:var(--bad)}
+.note{min-height:1.5em;margin:0 0 16px;color:var(--muted)}
+.score{font-size:clamp(3rem,14vw,5.5rem);font-weight:800;line-height:1;margin:6px 0}
+.verdict{font-size:1.25rem;margin:0 0 24px}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:0 0 4px}
+.tag{font-weight:700}
+.tag.g{color:var(--good)}.tag.b{color:var(--bad)}
+.hide{display:none}
+input{font:inherit;font-size:1.1rem;width:100%;max-width:380px;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin:0 0 16px;display:block}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0;margin-top:22px;display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.saved{color:var(--muted);margin:0 0 18px}
+</style>
+</head>
+<body>
+<main>
+<div class="stripe" aria-hidden="true"></div>
+
+<section id="start">
+  <h1>The Factories Act, 1948</h1>
+  <p class="sub">20 easy multiple-choice questions. Pick an answer, see the result at once, and get your full score at the end.</p>
+  <label for="nm" class="sub" style="display:block;margin-bottom:6px">Your name</label>
+  <input id="nm" maxlength="60" autocomplete="name" placeholder="Enter your full name">
+  <button class="primary" id="go" disabled>Start quiz</button>
+  <button class="link hide" id="seeRes">View student results</button>
+</section>
+
+<section id="quiz" class="hide" aria-live="polite">
+  <div class="meta"><span id="count"></span><span id="live"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <h2 class="q" id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <p class="note" id="note"></p>
+  <button class="primary" id="next" disabled>Next question</button>
+</section>
+
+<section id="res" class="hide">
+  <h1>Student results</h1>
+  <p class="sub" id="resCount"></p>
+  <button class="primary" id="resBack">Back</button>
+  <div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Score</th><th>Time</th></tr></thead><tbody id="resBody"></tbody></table></div>
+</section>
+
+<section id="end" class="hide">
+  <h1>Quiz complete</h1>
+  <div class="score" id="score"></div>
+  <p class="verdict" id="verdict"></p>
+  <p class="saved" id="saved"></p>
+  <button class="primary" id="again">Retake quiz</button>
+  <h2 style="margin-top:32px">Review</h2>
+  <div id="review"></div>
+</section>
+</main>
+
+<script>
+var Q=[
+["The Factories Act was passed in which year?",["1936","1948","1956","1972"],1,"The Factories Act came into force in 1948."],
+["A factory using power must employ how many workers to be covered?",["5 or more","10 or more","20 or more","50 or more"],1,"With power: 10 or more workers on any day of the previous 12 months."],
+["A factory not using power is covered if it employs at least how many workers?",["10","15","20","40"],2,"Without power: 20 or more workers."],
+["Under the Act, an 'adult' is a person who has completed which age?",["14 years","15 years","18 years","21 years"],2,"An adult has completed 18 years of age."],
+["Maximum weekly working hours for an adult worker?",["40","44","48","54"],2,"No adult worker may work more than 48 hours a week."],
+["Maximum daily working hours for an adult worker?",["8","9","10","12"],1,"No more than 9 hours a day."],
+["Maximum spread-over (including rest intervals) in a day is?",["8 hours","9 hours","10½ hours","12 hours"],2,"Spread-over must not exceed 10½ hours."],
+["A worker must get a rest interval of at least half an hour after working for at most how long?",["3 hours","5 hours","7 hours","8 hours"],1,"Rest of at least ½ hour after 5 hours of work."],
+["For overtime work, a worker is paid at what rate?",["Same as ordinary","1.5 times","Twice the ordinary rate","Three times"],2,"Overtime wages are twice the ordinary rate of wages."],
+["Under the Act, a 'child' is a person who has not completed which age?",["12 years","14 years","15 years","18 years"],2,"A child is a person who has not completed 15 years."],
+["An 'adolescent' is a person who has completed 15 years but not yet?",["16 years","17 years","18 years","21 years"],2,"Adolescent: 15 completed, 18 not completed."],
+["No child below what age may be employed in a factory?",["10 years","12 years","14 years","16 years"],2,"Children below 14 cannot be employed in a factory."],
+["Annual leave with wages for an adult worker is 1 day for every how many days worked?",["10","20","30","40"],1,"1 day of leave for every 20 days worked (adults)."],
+["Who is the 'occupier' of a factory?",["Government inspector","The person with ultimate control over its affairs","The oldest worker","The landlord of the building"],1,"The occupier has ultimate control over the factory's affairs."],
+["Who appoints Inspectors under the Factories Act?",["Supreme Court","Parliament","The State Government","The factory owner"],2,"The State Government appoints Inspectors."],
+["Women workers are generally allowed to work only between?",["6 a.m. and 7 p.m.","8 a.m. and 5 p.m.","9 a.m. and 9 p.m.","Any time"],0,"Women's work is generally permitted between 6 a.m. and 7 p.m."],
+["What is the normal weekly holiday under the Act?",["Saturday","Sunday","Monday","Friday"],1,"Workers get a weekly holiday, normally on Sunday."],
+["A canteen must be provided if a factory employs more than how many workers?",["50","100","250","500"],2,"Canteen is required where more than 250 workers are employed."],
+["A creche is required if a factory employs more than how many women workers?",["10","20","30","50"],2,"Creche required for more than 30 women workers."],
+["A Welfare Officer must be appointed when a factory employs how many workers or more?",["100","250","500","1000"],2,"Welfare Officer is required for 500 or more workers."]
+];
+var i=0,score=0,log=[],locked=false;
+function $(id){return document.getElementById(id)}
+function show(id){["start","quiz","end","res"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function render(){
+  var d=Q[i];locked=false;
+  $("count").textContent="Question "+(i+1)+" of "+Q.length;
+  $("live").textContent="Score: "+score;
+  $("fill").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=d[0];
+  $("note").textContent="";
+  $("next").disabled=true;
+  $("next").textContent=i===Q.length-1?"See results":"Next question";
+  var o=$("opts");o.innerHTML="";
+  d[1].forEach(function(t,k){
+    var b=document.createElement("button");b.className="opt";
+    b.innerHTML="<b>"+"ABCD"[k]+"</b><span></span>";
+    b.lastChild.textContent=t;
+    b.onclick=function(){pick(k)};
+    o.appendChild(b);
+  });
+}
+function pick(k){
+  if(locked)return;locked=true;
+  var d=Q[i],bs=$("opts").children;
+  for(var n=0;n<bs.length;n++){bs[n].disabled=true}
+  bs[d[2]].classList.add("right");
+  if(k===d[2]){score++;$("note").textContent="Correct. "+d[3]}
+  else{bs[k].classList.add("wrong");$("note").textContent="Not quite. "+d[3]}
+  log.push({q:d[0],ok:k===d[2],you:d[1][k],ans:d[1][d[2]],why:d[3]});
+  $("live").textContent="Score: "+score;
+  $("next").disabled=false;$("next").focus();
+}
+function finish(){
+  $("fill").style.width="100%";show("end");
+  $("score").textContent=score+" / "+Q.length;
+  var p=score/Q.length;
+  $("verdict").textContent=p>=.9?"Excellent. You know the Act well.":p>=.7?"Good work. A quick revision will make it perfect.":p>=.5?"Fair attempt. Review the answers below.":"Keep practising. Read the review below.";
+  var r=$("review");r.innerHTML="";
+  log.forEach(function(e,n){
+    var div=document.createElement("div");div.className="rev";
+    var a=document.createElement("p");a.textContent=(n+1)+". "+e.q;a.style.fontWeight="700";
+    var b=document.createElement("p");
+    var t=document.createElement("span");t.className="tag "+(e.ok?"g":"b");t.textContent=e.ok?"Correct: ":"Wrong: ";
+    b.appendChild(t);
+    b.appendChild(document.createTextNode(e.ok?e.ans:"you chose “"+e.you+"”, answer is “"+e.ans+"”"));
+    var c=document.createElement("p");c.style.color="var(--muted)";c.textContent=e.why;
+    div.appendChild(a);div.appendChild(b);div.appendChild(c);r.appendChild(div);
+  });
+  window.scrollTo(0,0);
+  save(p);
+}
+var db=null,uid=null,isOwner=false;
+function name(){return $("nm").value.trim()}
+async function save(p){
+  var el=$("saved");el.textContent="Saving your result…";
+  try{
+    if(!db||!uid)throw 0;
+    await db.collection("results").doc(uid).set({name:name(),score:score,total:Q.length,at:new Date().toISOString()});
+    el.textContent="Your result has been sent to your teacher.";
+  }catch(e){el.textContent="Could not send your result. Take a screenshot of this screen and show it to your teacher."}
+}
+$("nm").oninput=function(){$("go").disabled=!name()};
+(async function(){
+  try{
+    var u=await claude.use("user");db=await claude.use("db");
+    if(u){uid=await u.id();isOwner=await u.isOwner()}
+    if(isOwner)$("seeRes").classList.remove("hide");
+  }catch(e){}
+})();
+$("seeRes").onclick=function(){
+  show("res");
+  if(!db){$("resCount").textContent="Results are not available right now.";return}
+  db.collection("results").onSnapshot(function(snap){
+    var rows=snap.docs.map(function(d){return d.data()}).sort(function(a,b){return b.score-a.score});
+    $("resCount").textContent=rows.length+" submitted";
+    var tb=$("resBody");tb.innerHTML="";
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      [r.name,r.score+" / "+r.total,new Date(r.at).toLocaleString()].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+      tb.appendChild(tr);
+    });
+  },function(){$("resCount").textContent="Could not load results."});
+};
+$("resBack").onclick=function(){show("start")};
+$("go").onclick=function(){if(!name())return;i=0;score=0;log=[];show("quiz");render()};
+$("next").onclick=function(){i++;if(i>=Q.length)finish();else render()};
+$("again").onclick=function(){i=0;score=0;log=[];show("quiz");render();window.scrollTo(0,0)};
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide"))return;
+  var k="abcd".indexOf(e.key.toLowerCase());
+  if(k>-1&&!locked)pick(k);
+  else if(e.key==="Enter"&&!$("next").disabled&&document.activeElement!==$("next")){$("next").click()}
+});
+</script>
+</body>
+</html>
